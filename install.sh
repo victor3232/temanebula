@@ -7,8 +7,8 @@ set -Eeuo pipefail
 
 REPO_OWNER="victor3232"
 REPO_NAME="temanebula"
-REPO_BRANCH="main"
-REPO_RAW="https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${REPO_BRANCH}"
+REPO_REF="${TEMANEBULA_REF:-v1.0.0}"
+REPO_RAW="https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${REPO_REF}"
 PANEL_DIR="${PTERODACTYL_DIR:-/var/www/pterodactyl}"
 NEBULA_VERSION="1.8-3"
 ASSET_VERSION="1.0.0"
