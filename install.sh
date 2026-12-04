@@ -214,7 +214,8 @@ nebulabp() {
   if command -v blueprint >/dev/null 2>&1; then
     blueprint "$@"
   else
-    bash "${PANEL_DIR}/blueprint.sh" "$@"
+    # The shortcut passes -bash first; replicate that when the shortcut is missing.
+    bash "${PANEL_DIR}/blueprint.sh" -bash "$@"
   fi
 }
 

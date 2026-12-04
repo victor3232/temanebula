@@ -155,10 +155,25 @@ div.LoginFormContainer__Container-sc-cyh04c-0 {
     background: #1c010e;
 }
 
-/* ---------- Server list pagination on phones ----------
-   Nebula puts the page buttons at bottom:20px, but the mobile
-   navigation is 80px tall and has z-index 99. Keep the page
-   buttons above it so page 2 is reachable. */
+/* ---------- Server list pagination ----------
+   Keep the page buttons floating and readable. On phones the
+   Nebula mobile navigation is 80px tall (z-index 99), so the
+   buttons sit above it to keep page 2 reachable. */
+.Pagination___StyledDiv-sc-7j9cqz-1,
+.sc-7j9cqz-1 {
+    position: fixed !important;
+    right: 20px !important;
+    bottom: 20px !important;
+    z-index: 30 !important;
+    display: flex !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding: 4px !important;
+    background: #3e0820 !important;
+    border-radius: 10px !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45) !important;
+}
+
 @media screen and (max-width: 1015px) {
     .Pagination___StyledDiv-sc-7j9cqz-1,
     .sc-7j9cqz-1 {
