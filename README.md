@@ -17,7 +17,7 @@ Repo ini berisi:
 Jalankan sebagai **root** di VPS yang **sudah ada Pterodactyl Panel**:
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/victor3232/temanebula/main/install.sh)
+bash <(curl -fsSL "https://raw.githubusercontent.com/victor3232/temanebula/main/install.sh?v=1.0.0")
 ```
 
 Installer akan otomatis:
@@ -99,7 +99,7 @@ Admin -> Extensions -> Nebula -> Designer
 Kalau cuma mau mengulang preset burgundy tanpa install ulang:
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/victor3232/temanebula/main/install.sh) --preset-only
+bash <(curl -fsSL "https://raw.githubusercontent.com/victor3232/temanebula/main/install.sh?v=1.0.0") --preset-only
 ```
 
 ## Rollback

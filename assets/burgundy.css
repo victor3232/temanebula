@@ -67,6 +67,23 @@ select optgroup {
     color: #ffffff;
 }
 
+input[type="file"] {
+    color: #ffffff;
+}
+
+/* Browser autofill must not turn the burgundy inputs white. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus {
+    -webkit-text-fill-color: #ffffff !important;
+    -webkit-box-shadow: 0 0 0 1000px #4d102a inset !important;
+    caret-color: #ffffff;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
 /* Pterodactyl's current login input classes are newer than the
    classes bundled with Nebula. Force the burgundy input style here. */
 #app div[class*="LoginFormContainer__Container"] input:not([type="checkbox"]):not([type="radio"]),

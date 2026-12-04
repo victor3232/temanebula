@@ -11,6 +11,7 @@ REPO_BRANCH="main"
 REPO_RAW="https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${REPO_BRANCH}"
 PANEL_DIR="${PTERODACTYL_DIR:-/var/www/pterodactyl}"
 NEBULA_VERSION="1.8-3"
+ASSET_VERSION="1.0.0"
 WEB_USER="www-data"
 
 BLUE='\033[0;34m'; GREEN='\033[0;32m'; YELLOW='\033[0;33m'; RED='\033[0;31m'; NC='\033[0m'
@@ -66,7 +67,7 @@ fetch_asset() {
   if [[ -n "${SCRIPT_DIR}" && -f "${SCRIPT_DIR}/${name}" ]]; then
     cp -f "${SCRIPT_DIR}/${name}" "$dest"
   else
-    curl -fsSL --retry 3 "${REPO_RAW}/${name}" -o "$dest" || die "Could not download ${name}"
+    curl -fsSL --retry 3 "${REPO_RAW}/${name}?v=${ASSET_VERSION}" -o "$dest" || die "Could not download ${name}"
   fi
 }
 
@@ -302,7 +303,7 @@ summary() {
   fi
   echo
   echo " Re-apply only the colors later:"
-  echo "  bash <(curl -fsSL ${REPO_RAW}/install.sh) --preset-only"
+  echo "  bash <(curl -fsSL "${REPO_RAW}/install.sh?v=${ASSET_VERSION}") --preset-only"
   echo -e "${GREEN}=========================================================${NC}"
 }
 
