@@ -10,7 +10,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: rgba(28, 1, 14, 0.45);
+    background: rgba(28, 1, 14, 0.60);
     pointer-events: none;
 }
 
