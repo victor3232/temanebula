@@ -1,0 +1,168 @@
+/* ============================================================
+   TemanNebula - Burgundy theme layer
+   Palette values are stored in Nebula settings. This file only
+   fixes contrast, inputs, overlays and mobile pagination.
+   ============================================================ */
+
+/* Keep the anime artwork visible but dark enough for white text. */
+.fixed-background::after,
+.nebula-auth-wallpaper::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(28, 1, 14, 0.45);
+    pointer-events: none;
+}
+
+/* ---------- Text ---------- */
+body,
+p,
+label,
+h1, h2, h3, h4, h5, h6,
+legend {
+    color: #ffffff;
+}
+
+.text-neutral-400,
+.text-neutral-500,
+.text-gray-400,
+.text-gray-500,
+.text-gray-600 {
+    color: #f0dee9 !important;
+}
+
+a {
+    color: #f0dee9;
+}
+
+a:hover,
+a:focus {
+    color: #ffffff;
+}
+
+::selection {
+    background: #7a1e3e;
+    color: #ffffff;
+}
+
+/* ---------- Form controls ---------- */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+textarea,
+select {
+    background-color: #3e0820 !important;
+    border-color: #6d3450 !important;
+    color: #ffffff !important;
+    caret-color: #ffffff;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #f0dee9 !important;
+    opacity: 0.8;
+}
+
+select option,
+select optgroup {
+    background-color: #3e0820;
+    color: #ffffff;
+}
+
+/* Pterodactyl's current login input classes are newer than the
+   classes bundled with Nebula. Force the burgundy input style here. */
+#app div[class*="LoginFormContainer__Container"] input:not([type="checkbox"]):not([type="radio"]),
+#app div[class*="LoginFormContainer__Container"] textarea {
+    background-color: #4d102a !important;
+    border: none !important;
+    border-bottom: 5px solid #6d3450 !important;
+    border-radius: 0 !important;
+    color: #ffffff !important;
+}
+
+#app div[class*="LoginFormContainer__Container"] input::placeholder,
+#app div[class*="LoginFormContainer__Container"] textarea::placeholder {
+    color: #f0dee9 !important;
+    opacity: 0.8;
+}
+
+#app div[class*="LoginFormContainer__Container"] label,
+#app div[class*="LoginFormContainer__Container"] p,
+#app div[class*="LoginFormContainer__Container"] a {
+    color: #f0dee9 !important;
+}
+
+/* Login footer: Nebula's old selector no longer matches. */
+#app div[class*="LoginFormContainer__Container"] p[class*="LoginFormContainer___StyledP"] {
+    color: #f0dee9 !important;
+    opacity: 1 !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: #a33a5e !important;
+    outline-color: #a33a5e !important;
+    box-shadow: 0 0 0 2px rgba(163, 58, 94, 0.35) !important;
+}
+
+/* ---------- Buttons ---------- */
+button,
+.btn {
+    color: #ffffff;
+}
+
+.btn-primary,
+button[type="submit"] {
+    background-color: #7a1e3e !important;
+    border-color: #7a1e3e !important;
+    color: #ffffff !important;
+}
+
+.btn-primary:hover,
+button[type="submit"]:hover {
+    background-color: #a33a5e !important;
+    border-color: #a33a5e !important;
+}
+
+[class*="bg-blue-"] {
+    background-color: #7a1e3e !important;
+}
+
+[class*="text-blue-"] {
+    color: #f0dee9 !important;
+}
+
+[class*="border-blue-"] {
+    border-color: #6d3450 !important;
+}
+
+/* ---------- Login card ---------- */
+div.LoginFormContainer__Container-sc-cyh04c-0 {
+    border: 1px solid #6d3450;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- Small details ---------- */
+.nebulaFooter,
+.nebulaFooter a {
+    color: #f0dee9 !important;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #5c1b36;
+}
+
+::-webkit-scrollbar-track {
+    background: #1c010e;
+}
+
+/* ---------- Server list pagination on phones ----------
+   Nebula puts the page buttons at bottom:20px, but the mobile
+   navigation is 80px tall and has z-index 99. Keep the page
+   buttons above it so page 2 is reachable. */
+@media screen and (max-width: 1015px) {
+    .Pagination___StyledDiv-sc-7j9cqz-1,
+    .sc-7j9cqz-1 {
+        bottom: 95px !important;
+        z-index: 100 !important;
+    }
+}
