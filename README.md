@@ -18,7 +18,7 @@ Repo ini berisi:
 Jalankan sebagai **root** di VPS yang **sudah ada Pterodactyl Panel**:
 
 ```bash
-bash <(curl -fsSL "https://raw.githubusercontent.com/victor3232/temanebula/v1.0.2/install.sh")
+bash <(curl -fsSL "https://raw.githubusercontent.com/victor3232/temanebula/v1.0.3/install.sh")
 ```
 
 Installer akan otomatis:
@@ -37,6 +37,27 @@ Installer akan otomatis:
 12. Clear cache dan restart panel.
 
 Kalau Blueprint/Nebula sudah terpasang, installer **tidak menghapus** tema; dia hanya menerapkan preset warna.
+
+## Blueprint pinned — tidak auto-update
+
+Installer **tidak** memakai `releases/latest` dari upstream Blueprint. Blueprint diambil dari release yang sudah dipin:
+
+```text
+Repo  : victor3232/framework (fork kamu)
+Tag   : beta-2026-08
+Asset : release.zip
+URL   : https://github.com/victor3232/framework/releases/download/beta-2026-08/release.zip
+```
+
+Jadi walaupun repo upstream Blueprint update, panel kamu **tidak ikut berubah otomatis**.
+
+Kalau nanti kamu memang mau update Blueprint:
+
+1. Buat release baru di fork `victor3232/framework` (misalnya tag `beta-2027-01`) + upload `release.zip`.
+2. Ganti `BLUEPRINT_RELEASE_TAG` di `install.sh`.
+3. Tag repo `temanebula` versi baru.
+
+Kalau release di fork belum ada, installer akan fallback ke upstream dengan **tag yang sama** (`beta-2026-08`) — tetap pinned, bukan latest.
 
 ## Syarat
 
@@ -111,7 +132,7 @@ Admin -> Extensions -> Nebula -> Designer
 Kalau cuma mau mengulang preset burgundy tanpa install ulang (tidak rebuild search):
 
 ```bash
-bash <(curl -fsSL "https://raw.githubusercontent.com/victor3232/temanebula/v1.0.2/install.sh") --preset-only
+bash <(curl -fsSL "https://raw.githubusercontent.com/victor3232/temanebula/v1.0.3/install.sh") --preset-only
 ```
 
 ## Rollback

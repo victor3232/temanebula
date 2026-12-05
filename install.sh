@@ -7,11 +7,14 @@ set -Eeuo pipefail
 
 REPO_OWNER="victor3232"
 REPO_NAME="temanebula"
-REPO_REF="${TEMANEBULA_REF:-v1.0.2}"
+REPO_REF="${TEMANEBULA_REF:-v1.0.3}"
 REPO_RAW="https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${REPO_REF}"
 PANEL_DIR="${PTERODACTYL_DIR:-/var/www/pterodactyl}"
 NEBULA_VERSION="1.8-3"
-ASSET_VERSION="1.0.2"
+ASSET_VERSION="1.0.3"
+BLUEPRINT_REPO_OWNER="victor3232"
+BLUEPRINT_REPO_NAME="framework"
+BLUEPRINT_RELEASE_TAG="beta-2026-08"
 WEB_USER="www-data"
 
 BLUE='\033[0;34m'; GREEN='\033[0;32m'; YELLOW='\033[0;33m'; RED='\033[0;31m'; NC='\033[0m'
@@ -187,16 +190,18 @@ install_blueprint() {
     return
   fi
 
-  log "Installing Blueprint Framework..."
+  log "Installing Blueprint Framework (pinned ${BLUEPRINT_RELEASE_TAG})..."
   ensure_node_modules
 
-  local api url
-  api="$(curl -fsSL https://api.github.com/repos/BlueprintFramework/framework/releases/latest)" \
-    || die "Could not reach GitHub for Blueprint."
-  url="$(printf '%s' "$api" | jq -r '.assets[] | select(.name == "release.zip") | .browser_download_url' | head -n1)"
-  [[ -n "${url}" && "${url}" != "null" ]] || die "Blueprint release.zip not found."
+  local url
+  url="https://github.com/${BLUEPRINT_REPO_OWNER}/${BLUEPRINT_REPO_NAME}/releases/download/${BLUEPRINT_RELEASE_TAG}/release.zip"
 
-  curl -fsSL "${url}" -o release.zip || die "Could not download Blueprint."
+  log "Downloading Blueprint from ${BLUEPRINT_REPO_OWNER}/${BLUEPRINT_REPO_NAME}..."
+  if ! curl -fsSL "${url}" -o release.zip; then
+    warn "Fork release is not available; falling back to pinned upstream ${BLUEPRINT_RELEASE_TAG}."
+    curl -fsSL "https://github.com/BlueprintFramework/framework/releases/download/${BLUEPRINT_RELEASE_TAG}/release.zip" -o release.zip \
+      || die "Could not download the pinned Blueprint release."
+  fi
   unzip -oq release.zip || die "Could not unzip Blueprint."
 
   sed -i 's|export NODE_OPTIONS="--openssl-legacy-provider"|export NODE_OPTIONS="--openssl-legacy-provider --max-old-space-size=3072"|' blueprint.sh 2>/dev/null || true
