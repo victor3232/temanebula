@@ -10,6 +10,7 @@ Repo ini berisi:
 - `install.sh` — installer otomatis (deteksi dependency, Blueprint, Node, Yarn, swap, backup, rollback).
 - `assets/burgundy.css` — lapisan warna burgundy + perbaikan kontras teks dan pagination mobile.
 - `assets/nebula-burgundy-bg.webp` — background anime burgundy.
+- `patches/DashboardContainer.tsx` — patch kotak **Search server** di halaman dashboard (di atas daftar server).
 - `scripts/apply-preset.php` — preset warna burgundy (login, dashboard, sidebar, card, input, tombol).
 
 ## Instalasi 1 perintah
@@ -17,7 +18,7 @@ Repo ini berisi:
 Jalankan sebagai **root** di VPS yang **sudah ada Pterodactyl Panel**:
 
 ```bash
-bash <(curl -fsSL "https://raw.githubusercontent.com/victor3232/temanebula/v1.0.1/install.sh")
+bash <(curl -fsSL "https://raw.githubusercontent.com/victor3232/temanebula/v1.0.2/install.sh")
 ```
 
 Installer akan otomatis:
@@ -30,9 +31,10 @@ Installer akan otomatis:
 6. Backup panel + database ke `/root/temanebula-backup-<tanggal>/` + membuat `restore.sh`.
 7. Install **Blueprint Framework** jika belum ada.
 8. Install **Nebula 1.8-3** jika belum ada.
-9. Terapkan preset **Burgundy** ke Nebula (login, dashboard, sidebar, card, input, tombol).
-10. Copy background anime ke panel dan set sebagai background login + dashboard.
-11. Clear cache dan restart panel.
+9. Patch kotak **Search server** di dashboard + rebuild asset panel.
+10. Terapkan preset **Burgundy** ke Nebula (login, dashboard, sidebar, card, input, tombol).
+11. Copy background anime ke panel dan set sebagai background login + dashboard.
+12. Clear cache dan restart panel.
 
 Kalau Blueprint/Nebula sudah terpasang, installer **tidak menghapus** tema; dia hanya menerapkan preset warna.
 
@@ -83,6 +85,16 @@ https://domain-panel-kamu/nebula-burgundy-bg.webp
 
 Background diberi overlay burgundy gelap supaya teks putih tetap terbaca.
 
+## Search server (dashboard)
+
+Search ini ada di **halaman dashboard daftar server** — halaman yang sama dengan pagination yang sudah diperbaiki. **Bukan** di halaman admin.
+
+- Ada kotak **Search** di atas daftar server.
+- Ketik nama server, misalnya `ordinary`; daftar langsung difilter lewat API Pterodactyl (server name / UUID / allocation).
+- Search mengikuti toggle **Showing your servers / Showing others' servers**. Kalau mau cari server orang lain, aktifkan toggle tersebut dulu.
+- Hasil tetap memakai card dan pagination yang sama.
+- Search di halaman **Admin → Users** tetap memakai search bawaan admin (tidak diubah).
+
 ## Setelah install
 
 1. Buka panel.
@@ -96,10 +108,10 @@ Admin -> Extensions -> Nebula -> Designer
 
 ## Re-apply warna saja
 
-Kalau cuma mau mengulang preset burgundy tanpa install ulang:
+Kalau cuma mau mengulang preset burgundy tanpa install ulang (tidak rebuild search):
 
 ```bash
-bash <(curl -fsSL "https://raw.githubusercontent.com/victor3232/temanebula/v1.0.1/install.sh") --preset-only
+bash <(curl -fsSL "https://raw.githubusercontent.com/victor3232/temanebula/v1.0.2/install.sh") --preset-only
 ```
 
 ## Rollback

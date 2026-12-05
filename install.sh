@@ -7,11 +7,11 @@ set -Eeuo pipefail
 
 REPO_OWNER="victor3232"
 REPO_NAME="temanebula"
-REPO_REF="${TEMANEBULA_REF:-v1.0.1}"
+REPO_REF="${TEMANEBULA_REF:-v1.0.2}"
 REPO_RAW="https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${REPO_REF}"
 PANEL_DIR="${PTERODACTYL_DIR:-/var/www/pterodactyl}"
 NEBULA_VERSION="1.8-3"
-ASSET_VERSION="1.0.1"
+ASSET_VERSION="1.0.2"
 WEB_USER="www-data"
 
 BLUE='\033[0;34m'; GREEN='\033[0;32m'; YELLOW='\033[0;33m'; RED='\033[0;31m'; NC='\033[0m'
@@ -270,6 +270,50 @@ apply_preset() {
   ok "Burgundy preset applied."
 }
 
+
+apply_search_patch() {
+  local target="${PANEL_DIR}/resources/scripts/components/dashboard/DashboardContainer.tsx"
+  if [[ ! -f "${target}" ]]; then
+    warn "Dashboard container not found; skipping server search."
+    return 0
+  fi
+  if grep -q 'TEMANEBULA_SEARCH_PATCH' "${target}"; then
+    ok "Server search is already installed."
+    return 0
+  fi
+  if ! grep -q 'show_all_servers' "${target}"; then
+    warn "Panel source is not compatible with this search patch; skipping."
+    return 0
+  fi
+
+  log "Adding the server search box to the dashboard..."
+  local patch="/tmp/temanebula-DashboardContainer.tsx"
+  fetch_asset "patches/DashboardContainer.tsx" "${patch}"
+
+  local ts srcbak assetbak
+  ts="$(date +%Y%m%d-%H%M%S)"
+  srcbak="/root/DashboardContainer.tsx.bak-${ts}"
+  assetbak="/root/assets-backup-temanebula-${ts}"
+  cp -a "${target}" "${srcbak}" 2>/dev/null || true
+  cp -a "${PANEL_DIR}/public/assets" "${assetbak}" 2>/dev/null || true
+  cp -f "${patch}" "${target}"
+  chown "${WEB_USER}:${WEB_USER}" "${target}" 2>/dev/null || true
+
+  ensure_node_modules
+  cd "${PANEL_DIR}"
+  log "Rebuilding panel assets for the search box (this can take a few minutes)..."
+  if ! env NODE_OPTIONS="--openssl-legacy-provider --max-old-space-size=3072" \
+      nice -n 10 ionice -c2 -n7 yarn build:production >/tmp/temanebula-search-build.log 2>&1; then
+    warn "Search build failed; restoring the previous panel assets."
+    rm -rf "${PANEL_DIR}/public/assets"
+    cp -a "${assetbak}" "${PANEL_DIR}/public/assets" 2>/dev/null || true
+    cp -a "${srcbak}" "${target}" 2>/dev/null || true
+    tail -30 /tmp/temanebula-search-build.log 2>/dev/null || true
+    return 0
+  fi
+  ok "Server search added to the dashboard."
+}
+
 clear_caches() {
   cd "${PANEL_DIR}"
   php artisan view:clear >/dev/null 2>&1 || true
@@ -317,6 +361,7 @@ main() {
     backup_panel
     install_blueprint
     install_nebula
+    apply_search_patch
   else
     log "Preset-only mode: skipping Blueprint/Nebula installation."
   fi
